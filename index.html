@@ -163,7 +163,7 @@
     .auth-card .primary-btn { width: 100%; }
     .auth-message { min-height: 1.5em; margin: var(--space-3) 0 0; color: var(--color-error); }
     .pin-value { padding: 0.45rem 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-2); font-family: ui-monospace, monospace; font-size: var(--text-lg); font-weight: 700; letter-spacing: 0.12em; }
-    button, select, input {
+    button, select, input, textarea {
       font: inherit;
       color: inherit;
       min-width: 0;
@@ -308,9 +308,25 @@
     .class-choice-count { flex: 0 0 auto; color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .class-management-choice { width: 100%; }
     .class-choice-arrow { flex: 0 0 auto; margin-left: var(--space-2); color: var(--color-text-muted); font-size: 1.5rem; font-weight: 400; line-height: 1; }
-    .stats-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); width: min(100%, 760px); }
-    .stats-filters label { display: grid; gap: var(--space-1); min-width: 0; color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 700; }
-    .stats-filters select { min-height: 52px; }
+    .stats-filters { display: grid; gap: var(--space-4); width: min(100%, 760px); }
+    .stats-filter-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .stats-filter-with-clear { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2); align-items: center; }
+    .stats-filter-group legend, .stats-sort-group legend { padding: 0; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 700; }
+    .stats-filter-group:not(.stats-filter-with-clear) > legend { margin-bottom: var(--space-2); }
+    .stats-filter-with-clear > legend { grid-column: 1; grid-row: 1; }
+    .stats-clear-selection { min-height: 40px; padding: 0 var(--space-2); border: 0; background: transparent; color: var(--color-primary); font-size: var(--text-xs); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .stats-filter-with-clear > .stats-clear-selection { grid-column: 2; grid-row: 1; }
+    .stats-class-options, .stats-period-options, .stats-sort-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+    .stats-filter-with-clear > .stats-class-options { grid-column: 1 / -1; }
+    .stats-period-options { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+    .stats-sort-options { max-width: 720px; }
+    .stats-pill { position: relative; display: grid; min-width: 0; min-height: 52px; }
+    .stats-pill input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .stats-pill > span { display: grid; min-width: 0; min-height: 52px; place-items: center; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text); font-size: var(--text-sm); font-weight: 650; line-height: 1.2; text-align: center; overflow-wrap: anywhere; transition: background var(--transition-interactive), border-color var(--transition-interactive), color var(--transition-interactive); }
+    @media (hover: hover) { .stats-pill:hover > span { border-color: var(--color-primary); background: var(--color-primary-highlight); } }
+    .stats-pill input:checked + span { border-color: var(--color-primary); background: var(--color-primary-highlight); color: var(--color-primary); }
+    .stats-pill input:focus-visible + span { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+    .stats-empty-prompt { margin: 0; padding: var(--space-4) 0; color: var(--color-text-muted); font-size: var(--text-sm); }
     .stats-data-note, .stats-status { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
     .stats-status.error { color: var(--color-error); }
     .stats-content { display: grid; gap: var(--space-8); width: min(100%, 900px); padding-bottom: var(--space-8); }
@@ -332,6 +348,8 @@
     .stats-progress { height: 8px; overflow: hidden; border-radius: var(--radius-full); background: var(--color-surface-offset); }
     .stats-progress > span { display: block; width: var(--stats-rate, 0%); height: 100%; border-radius: inherit; background: var(--stats-color, var(--color-primary)); }
     .stats-class-detail, .stats-member-detail { color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.45; }
+    .stats-insight-group { display: grid; gap: var(--space-2); }
+    .stats-insight-group h4 { margin: 0; font-size: var(--text-sm); }
     .stats-insights { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
     .stats-insight { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--color-warning); background: color-mix(in srgb, var(--color-warning-highlight) 55%, var(--color-surface)); }
     .stats-insight strong { display: block; font-size: var(--text-sm); }
@@ -345,16 +363,21 @@
     .stats-member-tools label { display: grid; gap: var(--space-1); width: min(100%, 360px); color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 700; }
     .stats-member-tools input { min-height: 48px; }
     .stats-search-status { margin: 0; color: var(--color-text-muted); font-size: var(--text-xs); }
+    .stats-sort-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .stats-sort-group legend { margin-bottom: var(--space-2); }
     .stats-member-row { display: grid; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
     .stats-member-name { min-width: 0; overflow-wrap: anywhere; }
     .stats-member-pattern { color: var(--color-warning); font-size: var(--text-xs); font-weight: 700; }
     .stats-empty { margin: 0; padding-block: var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
     @media (max-width: 639px) {
-      .stats-filters { grid-template-columns: 1fr; gap: var(--space-2); }
       .stats-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
       .stats-lead { grid-column: 1 / -1; padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
       .stats-trend { gap: var(--space-1); }
       .stats-member-tools { align-items: stretch; }
+      input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), textarea, select { font-size: 16px; }
+    }
+    @media (max-width: 359px) {
+      .stats-class-options, .stats-sort-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .class-choice:hover { background: var(--color-surface-offset); }
     .class-choice:active { transform: scale(0.98); }
@@ -1837,17 +1860,20 @@
         <p id="statisticsClassLabel" class="class-context"></p>
       </div>
       <div class="stats-filters">
-        <label for="statisticsClassSelect">Classe
-          <select id="statisticsClassSelect" aria-label="Filtrar estatísticas por classe"></select>
-        </label>
-        <label for="statisticsPeriodSelect">Período
-          <select id="statisticsPeriodSelect" aria-label="Filtrar estatísticas por período">
-            <option value="90d">Últimos 90 dias</option>
-            <option value="365d">Últimos 12 meses</option>
-            <option value="all">Todo o histórico</option>
-          </select>
-        </label>
+        <fieldset class="stats-filter-group stats-filter-with-clear">
+          <legend>Classe</legend>
+          <button class="stats-clear-selection" id="clearStatisticsClassBtn" type="button" hidden>Limpar escolha</button>
+          <div class="stats-class-options" id="statisticsClassOptions"></div>
+        </fieldset>
+        <fieldset class="stats-filter-group">
+          <legend>Período</legend>
+          <div class="stats-period-options" id="statisticsPeriodOptions">
+            <label class="stats-pill"><input type="radio" name="statisticsPeriod" value="90d" /><span>Últimos 90 dias</span></label>
+            <label class="stats-pill"><input type="radio" name="statisticsPeriod" value="all" checked /><span>Todo o histórico</span></label>
+          </div>
+        </fieldset>
       </div>
+      <p class="stats-empty-prompt" id="statisticsPrompt" role="status">Escolhe uma classe — ou todas — para ver as estatísticas.</p>
       <p class="stats-data-note">Só contam treinos com presenças registadas. Datas ignoradas e treinos por preencher ficam de fora. Atrasos contam como presença; estados individuais por preencher também ficam de fora.</p>
       <p id="statisticsStatus" class="stats-status" role="status" aria-live="polite" hidden></p>
       <div id="statisticsContent" class="stats-content" hidden>
@@ -1856,25 +1882,35 @@
           <div class="stats-metric"><span>Treinos registados</span><strong id="statisticsSessionCount">0</strong><small>no período escolhido</small></div>
           <div class="stats-metric"><span>Estados considerados</span><strong id="statisticsStatusCount">0</strong><small>presenças, atrasos e faltas</small></div>
         </section>
-        <section class="stats-section" aria-labelledby="statisticsClassesTitle">
+        <section class="stats-section" id="statisticsClassesSection" aria-labelledby="statisticsClassesTitle" hidden>
           <div class="stats-section-heading"><h3 id="statisticsClassesTitle">Presença por classe</h3><p id="statisticsClassesHint"></p></div>
           <div id="statisticsClassBreakdown" class="stats-class-list"></div>
         </section>
         <section class="stats-section" aria-labelledby="statisticsInsightsTitle">
           <div class="stats-section-heading"><h3 id="statisticsInsightsTitle">Padrões a confirmar</h3></div>
-          <ul id="statisticsInsights" class="stats-insights"></ul>
+          <div class="stats-insight-group"><h4>Faltas recorrentes</h4><ul id="statisticsAbsenceInsights" class="stats-insights"></ul></div>
+          <div class="stats-insight-group"><h4>Atrasos recorrentes</h4><ul id="statisticsDelayInsights" class="stats-insights"></ul></div>
         </section>
         <section class="stats-section" aria-labelledby="statisticsTrendTitle">
           <div class="stats-section-heading"><h3 id="statisticsTrendTitle">Evolução mensal</h3><p>Presença registada</p></div>
           <div id="statisticsTrend" class="stats-trend" role="group" aria-label="Percentagem de presença por mês"></div>
         </section>
         <section class="stats-section" aria-labelledby="statisticsMembersTitle">
-          <div class="stats-section-heading"><h3 id="statisticsMembersTitle">Presença por membro</h3><p id="statisticsMembersHint">Ordenado da menor para a maior percentagem</p></div>
+          <div class="stats-section-heading"><h3 id="statisticsMembersTitle">Membros</h3></div>
           <div class="stats-member-tools">
             <label for="statisticsMemberSearch">Pesquisar membro
-              <input id="statisticsMemberSearch" type="search" autocomplete="off" placeholder="Nome do membro" />
+              <input id="statisticsMemberSearch" name="statisticsMemberSearch" type="search" autocomplete="off" placeholder="Pesquisar membro…" />
             </label>
           </div>
+          <fieldset class="stats-sort-group">
+            <legend>Ordenar por</legend>
+            <div class="stats-sort-options" id="statisticsMemberSortOptions">
+              <label class="stats-pill"><input type="radio" name="statisticsMemberSort" value="absence" checked /><span>Mais faltas</span></label>
+              <label class="stats-pill"><input type="radio" name="statisticsMemberSort" value="delay" /><span>Mais atrasos</span></label>
+              <label class="stats-pill"><input type="radio" name="statisticsMemberSort" value="attendance" /><span>Menor presença</span></label>
+            </div>
+          </fieldset>
+          <p id="statisticsMembersHint" class="stats-class-detail"></p>
           <p id="statisticsMemberSearchStatus" class="stats-search-status" role="status" aria-live="polite"></p>
           <div id="statisticsMemberList" class="stats-member-list" role="list"></div>
         </section>
@@ -3417,13 +3453,14 @@
       }
     }
 
-    let statisticsClassId = 'all';
-    let statisticsPeriod = '90d';
+    let statisticsClassId = '';
+    let statisticsPeriod = 'all';
+    let statisticsMemberSort = 'absence';
 
     const statisticsWeekdays = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
     function statisticsPeriodStart(period) {
-      const days = period === '365d' ? 365 : period === '90d' ? 90 : 0;
+      const days = period === '90d' ? 90 : 0;
       if (!days) return '';
       const date = new Date();
       date.setHours(12, 0, 0, 0);
@@ -3449,37 +3486,32 @@
 
     function syncStatisticsControls(readUrl = false) {
       const classes = availableClasses();
-      const select = document.getElementById('statisticsClassSelect');
-      const periodSelect = document.getElementById('statisticsPeriodSelect');
-      if (!select || !periodSelect) return;
+      const classOptions = document.getElementById('statisticsClassOptions');
+      const periodOptions = document.getElementById('statisticsPeriodOptions');
+      const clearButton = document.getElementById('clearStatisticsClassBtn');
+      if (!classOptions || !periodOptions) return;
       if (readUrl) {
         const query = new URLSearchParams(window.location.search);
-        const queryClass = query.get('statsClass') || 'all';
-        statisticsClassId = queryClass === 'all' || classes.some(item => item.id === queryClass) ? queryClass : 'all';
-        const queryPeriod = query.get('statsPeriod') || '90d';
-        statisticsPeriod = ['90d', '365d', 'all'].includes(queryPeriod) ? queryPeriod : '90d';
+        const queryClass = query.get('statsClass') || '';
+        statisticsClassId = queryClass === 'all' && classes.length > 1 || classes.some(item => item.id === queryClass) ? queryClass : '';
+        statisticsPeriod = query.get('statsPeriod') === '90d' ? '90d' : 'all';
+        statisticsMemberSort = ['absence', 'delay', 'attendance'].includes(query.get('statsSort')) ? query.get('statsSort') : 'absence';
       }
-      select.innerHTML = '';
-      const allOption = document.createElement('option');
-      allOption.value = 'all';
-      allOption.textContent = 'Todas as classes';
-      select.appendChild(allOption);
-      classes.forEach(item => {
-        const option = document.createElement('option');
-        option.value = item.id;
-        option.textContent = item.name;
-        select.appendChild(option);
-      });
-      if (statisticsClassId !== 'all' && !classes.some(item => item.id === statisticsClassId)) statisticsClassId = 'all';
-      select.value = statisticsClassId;
-      periodSelect.value = statisticsPeriod;
+      if (statisticsClassId === 'all' && classes.length < 2 || statisticsClassId && statisticsClassId !== 'all' && !classes.some(item => item.id === statisticsClassId)) statisticsClassId = '';
+      const choices = [...(classes.length > 1 ? [{ id: 'all', name: 'Todas as classes' }] : []), ...classes.map(item => ({ id: item.id, name: item.name }))];
+      classOptions.innerHTML = choices.map(item => '<label class="stats-pill"><input type="radio" name="statisticsClass" value="' + escapeAttr(item.id) + '"' + (statisticsClassId === item.id ? ' checked' : '') + ' /><span>' + escapeHtml(item.name) + '</span></label>').join('');
+      periodOptions.querySelectorAll('input[name="statisticsPeriod"]').forEach(input => { input.checked = input.value === statisticsPeriod; });
+      document.querySelectorAll('#statisticsMemberSortOptions input[name="statisticsMemberSort"]').forEach(input => { input.checked = input.value === statisticsMemberSort; });
+      if (clearButton) clearButton.hidden = !statisticsClassId;
     }
 
     function updateStatisticsUrl() {
       const url = new URL(window.location.href);
       url.searchParams.set('view', 'statistics');
-      url.searchParams.set('statsClass', statisticsClassId);
+      if (statisticsClassId) url.searchParams.set('statsClass', statisticsClassId);
+      else url.searchParams.delete('statsClass');
       url.searchParams.set('statsPeriod', statisticsPeriod);
+      url.searchParams.set('statsSort', statisticsMemberSort);
       window.history.replaceState({ ...window.history.state, __attendanceAppScreen: 'statistics' }, '', url);
     }
 
@@ -3566,13 +3598,15 @@
       return { classes, members: [...members.values()], months: [...months.entries()].sort((a, b) => a[0].localeCompare(b[0])), totals };
     }
 
-    function repeatedWeekdayPattern(member) {
-      const overallAbsenceRate = member.total ? member.absent / member.total : 0;
+    function repeatedWeekdayPattern(member, status = 'absent') {
+      const overallTotal = status === 'late' ? member.attended + member.late : member.total;
+      const overallRate = overallTotal ? member[status] / overallTotal : 0;
       const candidates = member.weekdays.map((counts, weekday) => {
-        const total = counts.attended + counts.late + counts.absent;
-        return { weekday, total, absent: counts.absent, rate: total ? counts.absent / total : 0 };
-      }).filter(item => item.total >= 3 && item.absent >= 3 && item.rate >= 0.6 && item.rate >= overallAbsenceRate + 0.15)
-        .sort((a, b) => b.rate - a.rate || b.absent - a.absent);
+        const total = status === 'late' ? counts.attended + counts.late : counts.attended + counts.late + counts.absent;
+        const count = counts[status];
+        return { weekday, total, count, rate: total ? count / total : 0 };
+      }).filter(item => item.total >= 3 && item.count >= 3 && item.rate >= 0.6 && item.rate >= overallRate + 0.15)
+        .sort((a, b) => b.rate - a.rate || b.count - a.count);
       return candidates[0] || null;
     }
 
@@ -3587,6 +3621,7 @@
       document.getElementById('statisticsSessionCount').textContent = new Intl.NumberFormat('pt-PT').format(totals.sessions);
       document.getElementById('statisticsStatusCount').textContent = new Intl.NumberFormat('pt-PT').format(definedStatuses);
       const classBreakdown = document.getElementById('statisticsClassBreakdown');
+      document.getElementById('statisticsClassesSection').hidden = statisticsClassId !== 'all';
       const classes = data.classes.slice().sort((a, b) => {
         const rateA = statisticsPercent(a.attended + a.late, a.attended + a.late + a.absent);
         const rateB = statisticsPercent(b.attended + b.late, b.attended + b.late + b.absent);
@@ -3602,15 +3637,20 @@
           '<span class="stats-class-detail">' + escapeHtml(detail) + '</span></div>';
       }).join('') : '<p class="stats-empty">Não existem classes atribuídas a este perfil.</p>';
 
-      const patterns = data.members.map(member => ({ member, pattern: repeatedWeekdayPattern(member) })).filter(item => item.pattern)
-        .sort((a, b) => b.pattern.rate - a.pattern.rate || a.member.name.localeCompare(b.member.name, 'pt-PT'));
-      const insights = document.getElementById('statisticsInsights');
-      insights.innerHTML = patterns.length ? patterns.map(({ member, pattern }) => {
-        const weekday = statisticsWeekdays[pattern.weekday];
-        const matchingNote = (member.attendanceNotes || []).find(note => note.days.includes(pattern.weekday));
-        const details = 'Faltas repetidas à ' + weekday + ': ' + pattern.absent + ' em ' + pattern.total + ' treinos registados.' + (matchingNote ? ' Informação recorrente: ' + matchingNote.text : ' Pode valer a pena confirmar se existe um motivo recorrente.');
-        return '<li class="stats-insight"><strong>' + escapeHtml(member.name) + (statisticsClassId === 'all' ? ' · ' + escapeHtml(member.className) : '') + '</strong><span>' + escapeHtml(details) + '</span></li>';
-      }).join('') : '<li class="stats-empty">Ainda não há um padrão semanal consistente neste período.</li>';
+      const renderPatterns = (status, targetId) => {
+        const patterns = data.members.map(member => ({ member, pattern: repeatedWeekdayPattern(member, status) })).filter(item => item.pattern)
+          .sort((a, b) => b.pattern.rate - a.pattern.rate || b.pattern.count - a.pattern.count || a.member.name.localeCompare(b.member.name, 'pt-PT'));
+        document.getElementById(targetId).innerHTML = patterns.length ? patterns.map(({ member, pattern }) => {
+          const weekday = statisticsWeekdays[pattern.weekday];
+          const matchingNote = (member.attendanceNotes || []).find(note => note.days.includes(pattern.weekday));
+          const kind = status === 'absent' ? 'Faltas repetidas' : 'Atrasos repetidos';
+          const occasions = status === 'absent' ? 'treinos registados' : 'treinos frequentados';
+          const details = kind + ' à ' + weekday + ': ' + pattern.count + ' em ' + pattern.total + ' ' + occasions + ' (' + formatStatisticsPercent(Math.round(pattern.rate * 100)) + ').' + (matchingNote ? ' Informação recorrente: ' + matchingNote.text : ' Padrão a confirmar com o membro ou a família.');
+          return '<li class="stats-insight"><strong>' + escapeHtml(member.name) + (statisticsClassId === 'all' ? ' · ' + escapeHtml(member.className) : '') + '</strong><span>' + escapeHtml(details) + '</span></li>';
+        }).join('') : '<li class="stats-empty">Ainda não há um padrão semanal consistente neste período.</li>';
+      };
+      renderPatterns('absent', 'statisticsAbsenceInsights');
+      renderPatterns('late', 'statisticsDelayInsights');
 
       const monthTrend = document.getElementById('statisticsTrend');
       const monthItems = data.months.slice(-6);
@@ -3624,22 +3664,41 @@
 
       const searchKey = attendanceSearchKey(statisticsMemberSearch);
       const members = data.members.slice().filter(member => !searchKey || attendanceSearchKey(member.name).includes(searchKey) || attendanceSearchKey(member.className).includes(searchKey));
+      const metric = member => {
+        if (statisticsMemberSort === 'absence') return { rate: statisticsPercent(member.absent, member.total), count: member.absent, denominator: member.total, noun: 'faltas', base: 'estados registados' };
+        if (statisticsMemberSort === 'delay') return { rate: statisticsPercent(member.late, member.attended + member.late), count: member.late, denominator: member.attended + member.late, noun: 'atrasos', base: 'treinos frequentados' };
+        return { rate: statisticsPercent(member.attended + member.late, member.total), count: member.attended + member.late, denominator: member.total, noun: 'presenças', base: 'treinos registados' };
+      };
       members.sort((a, b) => {
-        const rateA = statisticsPercent(a.attended + a.late, a.total);
-        const rateB = statisticsPercent(b.attended + b.late, b.total);
-        return (rateA == null ? 101 : rateA) - (rateB == null ? 101 : rateB) || a.name.localeCompare(b.name, 'pt-PT');
+        const metricA = metric(a);
+        const metricB = metric(b);
+        const rateOrder = (metricA.rate ?? -1) - (metricB.rate ?? -1);
+        const countOrder = metricA.count - metricB.count;
+        const direction = statisticsMemberSort === 'attendance' ? 1 : -1;
+        return rateOrder * direction || countOrder * direction || a.name.localeCompare(b.name, 'pt-PT');
       });
+      const sortCopy = {
+        absence: ['Membros com mais faltas', 'Percentagem de faltas entre todos os estados registados.'],
+        delay: ['Membros com mais atrasos', 'Percentagem de atrasos entre os treinos frequentados.'],
+        attendance: ['Presença por membro', 'Percentagem de presenças e atrasos entre todos os estados registados; menor primeiro.']
+      }[statisticsMemberSort];
+      document.getElementById('statisticsMembersTitle').textContent = sortCopy[0];
+      document.getElementById('statisticsMembersHint').textContent = sortCopy[1];
       const memberList = document.getElementById('statisticsMemberList');
       document.getElementById('statisticsMemberSearchStatus').textContent = members.length + (members.length === 1 ? ' membro apresentado' : ' membros apresentados');
       memberList.innerHTML = members.length ? members.map(member => {
-        const rate = statisticsPercent(member.attended + member.late, member.total);
-        const pattern = repeatedWeekdayPattern(member);
+        const selectedMetric = metric(member);
+        const rate = selectedMetric.rate;
+        const absencePattern = repeatedWeekdayPattern(member, 'absent');
+        const delayPattern = repeatedWeekdayPattern(member, 'late');
         const detail = member.attended + ' presenças · ' + member.late + ' atrasos · ' + member.absent + ' faltas · ' + member.total + ' estados registados';
-        const patternText = pattern ? '<span class="stats-member-pattern">Faltas repetidas à ' + escapeHtml(statisticsWeekdays[pattern.weekday]) + ' (' + pattern.absent + '/' + pattern.total + ')</span>' : '';
+        const metricDetail = selectedMetric.count + ' ' + selectedMetric.noun + ' em ' + selectedMetric.denominator + ' ' + selectedMetric.base;
+        const patternText = [absencePattern && 'Faltas repetidas à ' + statisticsWeekdays[absencePattern.weekday], delayPattern && 'Atrasos repetidos à ' + statisticsWeekdays[delayPattern.weekday]].filter(Boolean).map(text => '<span class="stats-member-pattern">' + escapeHtml(text) + '</span>').join('');
+        const rateLabel = { absence: 'Taxa de faltas', delay: 'Taxa de atrasos entre presenças', attendance: 'Taxa de presença' }[statisticsMemberSort];
         return '<div class="stats-member-row" role="listitem"><div class="stats-row-heading"><strong class="stats-member-name">' + escapeHtml(member.name) + '</strong><span>' + formatStatisticsPercent(rate) + '</span></div>' +
           (statisticsClassId === 'all' ? '<span class="stats-class-detail">' + escapeHtml(member.className) + '</span>' : '') +
-          (rate == null ? '' : '<div class="stats-progress" role="meter" aria-label="Presença de ' + escapeAttr(member.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + String(rate) + '"><span style="--stats-rate:' + rate + '%"></span></div>') +
-          '<span class="stats-member-detail">' + escapeHtml(detail) + '</span>' + patternText + '</div>';
+          (rate == null ? '' : '<div class="stats-progress" role="meter" aria-label="' + escapeAttr(rateLabel + ' de ' + member.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + String(rate) + '"><span style="--stats-rate:' + rate + '%"></span></div>') +
+          '<span class="stats-member-detail">' + escapeHtml(metricDetail) + ' · ' + escapeHtml(detail) + '</span>' + patternText + '</div>';
       }).join('') : '<p class="stats-empty">Não há membros com estados registados que correspondam à pesquisa.</p>';
       document.getElementById('statisticsContent').hidden = false;
     }
@@ -3650,10 +3709,14 @@
       updateStatisticsUrl();
       const classes = availableClasses();
       const selectedClass = statisticsClassId === 'all' ? classes : classes.filter(item => item.id === statisticsClassId);
-      const periodLabels = { '90d': 'últimos 90 dias', '365d': 'últimos 12 meses', all: 'todo o histórico' };
-      const selectedNames = statisticsClassId === 'all' ? 'Todas as classes' : selectedClass[0]?.name || 'Classe';
-      document.getElementById('statisticsClassLabel').textContent = selectedNames + ' · ' + periodLabels[statisticsPeriod];
+      const periodLabels = { '90d': 'últimos 90 dias', all: 'todo o histórico' };
+      document.getElementById('statisticsPrompt').hidden = !!statisticsClassId;
+      document.getElementById('statisticsPrompt').textContent = classes.length ? 'Escolhe uma classe — ou todas — para ver as estatísticas.' : 'Não há classes atribuídas a este utilizador.';
+      const classContext = statisticsClassId === 'all' ? 'Todas as classes' : selectedClass[0]?.name || '';
+      document.getElementById('statisticsClassLabel').textContent = classContext ? classContext + ' · ' + periodLabels[statisticsPeriod] : '';
       document.getElementById('statisticsContent').hidden = true;
+      setStatisticsStatus();
+      if (!statisticsClassId) return;
       if (!selectedClass.length) {
         setStatisticsStatus('Não existem classes atribuídas para consultar.');
         return;
@@ -4189,7 +4252,7 @@
       }
       if (previousKey === 'statistics' && key !== 'statistics' && historyMode !== 'pop') {
         const url = new URL(window.location.href);
-        ['view', 'statsClass', 'statsPeriod'].forEach(param => url.searchParams.delete(param));
+        ['view', 'statsClass', 'statsPeriod', 'statsSort'].forEach(param => url.searchParams.delete(param));
         window.history.replaceState({ ...window.history.state, __attendanceAppScreen: key }, '', url);
       }
       if (previousKey === 'statistics' && key !== 'statistics') statisticsRequestId += 1;
@@ -5137,13 +5200,25 @@
         switchScreen('records');
       });
       document.getElementById('attendanceStatsTopBtn').addEventListener('click', () => switchScreen('statistics'));
-      document.getElementById('statisticsClassSelect').addEventListener('change', event => {
-        statisticsClassId = event.currentTarget.value || 'all';
+      document.getElementById('statisticsClassOptions').addEventListener('change', event => {
+        if (!event.target.matches('input[name="statisticsClass"]')) return;
+        statisticsClassId = event.target.value;
         loadStatistics();
       });
-      document.getElementById('statisticsPeriodSelect').addEventListener('change', event => {
-        statisticsPeriod = event.currentTarget.value;
+      document.getElementById('clearStatisticsClassBtn').addEventListener('click', () => {
+        statisticsClassId = '';
         loadStatistics();
+      });
+      document.getElementById('statisticsPeriodOptions').addEventListener('change', event => {
+        if (!event.target.matches('input[name="statisticsPeriod"]')) return;
+        statisticsPeriod = event.target.value;
+        loadStatistics();
+      });
+      document.getElementById('statisticsMemberSortOptions').addEventListener('change', event => {
+        if (!event.target.matches('input[name="statisticsMemberSort"]')) return;
+        statisticsMemberSort = event.target.value;
+        updateStatisticsUrl();
+        if (statisticsComputed) renderStatisticsDashboard(statisticsComputed);
       });
       document.getElementById('statisticsMemberSearch').addEventListener('input', event => {
         statisticsMemberSearch = event.currentTarget.value;
