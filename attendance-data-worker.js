@@ -956,20 +956,22 @@ async function attendanceOverview(env, classId, requestedCount = 20, beforeDate 
         SELECT date_key FROM attendance_dates WHERE class_id = ? AND date_key < ?
         UNION SELECT date_key FROM attendance_core WHERE class_id = ? AND date_key < ?
       ) SELECT dates.date_key, attendance_dates.created_at AS date_created_at,
-        attendance_core.operation_id, attendance_core.updated_at, attendance_core.members_json
+        attendance_core.operation_id, attendance_core.updated_at, attendance_core.members_json, attendance_ignored_dates.date_key AS ignored_date_key
       FROM dates
       LEFT JOIN attendance_dates ON attendance_dates.class_id = ? AND attendance_dates.date_key = dates.date_key
       LEFT JOIN attendance_core ON attendance_core.class_id = ? AND attendance_core.date_key = dates.date_key
-      ORDER BY dates.date_key DESC LIMIT ?`).bind(classId, cursor, classId, cursor, classId, classId, limit + 1)
+      LEFT JOIN attendance_ignored_dates ON attendance_ignored_dates.class_id = ? AND attendance_ignored_dates.date_key = dates.date_key
+      ORDER BY dates.date_key DESC LIMIT ?`).bind(classId, cursor, classId, cursor, classId, classId, classId, limit + 1)
     : env.DB.prepare(`WITH dates AS (
         SELECT date_key FROM attendance_dates WHERE class_id = ?
         UNION SELECT date_key FROM attendance_core WHERE class_id = ?
       ) SELECT dates.date_key, attendance_dates.created_at AS date_created_at,
-        attendance_core.operation_id, attendance_core.updated_at, attendance_core.members_json
+        attendance_core.operation_id, attendance_core.updated_at, attendance_core.members_json, attendance_ignored_dates.date_key AS ignored_date_key
       FROM dates
       LEFT JOIN attendance_dates ON attendance_dates.class_id = ? AND attendance_dates.date_key = dates.date_key
       LEFT JOIN attendance_core ON attendance_core.class_id = ? AND attendance_core.date_key = dates.date_key
-      ORDER BY dates.date_key DESC LIMIT ?`).bind(classId, classId, classId, classId, limit + 1);
+      LEFT JOIN attendance_ignored_dates ON attendance_ignored_dates.class_id = ? AND attendance_ignored_dates.date_key = dates.date_key
+      ORDER BY dates.date_key DESC LIMIT ?`).bind(classId, classId, classId, classId, classId, limit + 1);
   const dateRows = await dateQuery.all();
   const allRecords = (dateRows.results || []).map(row => {
     const members = JSON.parse(row.members_json || '[]');
@@ -979,6 +981,7 @@ async function attendanceOverview(env, classId, requestedCount = 20, beforeDate 
       dateIndexCreatedAt: row.date_created_at || null,
       attendanceRecord: row.members_json != null,
       hasAttendance: false,
+      ignored: row.ignored_date_key != null,
       members: []
     };
     if (row.members_json != null) {
