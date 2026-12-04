@@ -670,6 +670,9 @@
     .member-profile-danger { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
     .member-profile-danger .ghost-btn { min-height: 44px; color: var(--color-danger, #9b1d2b); }
     .member-open-button { display: flex; align-items: center; width: 100%; min-height: 64px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+    .member-open-row { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+    .member-open-row > .member-avatar-trigger { width: 52px; height: 52px; }
+    .member-open-row > .member-open-button { flex: 1; min-width: 0; }
     .member-open-button .member-identity { flex: 1; }
     .member-open-button:hover .member-name { color: var(--class-accent, var(--color-primary)); }
     .member-open-button:active { opacity: .76; }
@@ -2002,7 +2005,7 @@
 
   <div class="photo-dialog-backdrop" id="memberPhotoDialog" hidden aria-hidden="true">
     <div class="photo-dialog" id="memberPhotoDialogPanel" role="dialog" aria-modal="true" aria-labelledby="memberPhotoDialogName" tabindex="-1">
-      <button class="photo-dialog-close" type="button" id="closeMemberPhotoDialogBtn" aria-label="Fechar perfil do membro">×</button>
+      <button class="photo-dialog-close" type="button" id="closeMemberPhotoDialogBtn" aria-label="Fechar fotografia ampliada">×</button>
       <div class="photo-dialog-photo-wrap">
         <img class="photo-dialog-image" id="memberPhotoDialogImage" src="assets/avatars/example-1.png" width="168" height="168" alt="" />
         <button class="photo-dialog-photo-edit" type="button" id="toggleDialogPhotoActionsBtn" aria-expanded="false" aria-controls="dialogPhotoEditOptions">Editar foto</button>
@@ -2686,7 +2689,7 @@
       const image = '<img class="member-avatar' + extraClass + '" src="' + escapeAttr(memberPhotoUrl(cls, name)) + '" width="52" height="52" alt="' + (options.expandable ? '' : 'Retrato de ' + escapeAttr(name)) + '" loading="' + loading + '" />';
       if (!options.expandable) return image;
       const profile = memberProfile(cls, name);
-      return '<button class="member-avatar-trigger" type="button" data-open-member-photo="' + escapeAttr(profile.id) + '" data-member-photo-name="' + escapeAttr(name) + '" aria-label="Ampliar fotografia de ' + escapeAttr(name) + '">' + image + '</button>';
+      return '<button class="member-avatar-trigger" type="button" data-open-member-photo="' + escapeAttr(profile.id) + '" data-member-photo-name="' + escapeAttr(name) + '" data-photo-readonly="' + String(!!options.readOnly) + '" aria-label="Ampliar fotografia de ' + escapeAttr(name) + '">' + image + '</button>';
     }
     function refreshMemberPhotoDialog() {
       if (!activePhotoDialog || !els.memberPhotoDialogImage) return;
@@ -2751,7 +2754,7 @@
       }));
       return JSON.stringify(canonicalize(readAttendanceNoteDrafts())) !== JSON.stringify(canonicalize(normalizeAttendanceNotes(profile.attendanceNotes)));
     }
-    function openMemberPhotoDialog(memberId, name, trigger) {
+    function openMemberPhotoDialog(memberId, name, trigger, { readOnly = false } = {}) {
       const cls = currentClass();
       if (!cls || !name || !els.memberPhotoDialog) return;
       const profile = cls.memberProfiles?.find(item => item.id === memberId) || memberProfile(cls, name);
@@ -2761,7 +2764,7 @@
         name,
         trigger: trigger || document.activeElement
       };
-      const editable = els.screens.edit.classList.contains('active') || els.screens.memberProfile?.classList.contains('active');
+      const editable = !readOnly && (els.screens.edit.classList.contains('active') || els.screens.memberProfile?.classList.contains('active'));
       els.memberPhotoDialogActions.hidden = !editable;
       if (els.toggleDialogPhotoActionsBtn) els.toggleDialogPhotoActionsBtn.hidden = !editable;
       if (els.toggleDialogMemberRenameBtn) els.toggleDialogMemberRenameBtn.hidden = !editable;
@@ -4174,10 +4177,13 @@
         row.style.setProperty('--item-delay', `${Math.min(index, 8) * 25}ms`);
         if (state.removingMemberNames[name]) row.classList.add('is-removing');
         row.innerHTML = `
-          <button class="member-open-button" type="button" data-open-member-profile="${escapeAttr(name)}" aria-label="Abrir perfil de ${escapeAttr(name)}">
-            <span class="member-identity">${memberAvatarMarkup(cls, name)}<span><strong class="member-name">${escapeHtml(name)}</strong></span></span>
-            <span class="member-open-chevron" aria-hidden="true">›</span>
-          </button>`;
+          <div class="member-open-row">
+            ${memberAvatarMarkup(cls, name, { expandable: true, readOnly: true })}
+            <button class="member-open-button" type="button" data-open-member-profile="${escapeAttr(name)}" aria-label="Abrir perfil de ${escapeAttr(name)}">
+              <span class="member-identity"><span><strong class="member-name">${escapeHtml(name)}</strong></span></span>
+              <span class="member-open-chevron" aria-hidden="true">›</span>
+            </button>
+          </div>`;
         els.editMemberList.appendChild(row);
       });
     }
@@ -5667,7 +5673,7 @@
       document.addEventListener('click', event => {
         const photoTrigger = event.target.closest('[data-open-member-photo]');
         if (!photoTrigger) return;
-        openMemberPhotoDialog(photoTrigger.dataset.openMemberPhoto, photoTrigger.dataset.memberPhotoName, photoTrigger);
+        openMemberPhotoDialog(photoTrigger.dataset.openMemberPhoto, photoTrigger.dataset.memberPhotoName, photoTrigger, { readOnly: photoTrigger.dataset.photoReadonly === 'true' });
       });
       els.singleMemberAvatarTrigger?.addEventListener('click', event => {
         const cls = currentClass();
