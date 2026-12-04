@@ -644,11 +644,43 @@
       gap: var(--space-3);
     }
     .member-list-heading { margin: 0; font-size: var(--text-sm); }
+    .member-profile { gap: var(--space-5); }
+    .member-profile-identity { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+    .member-profile-identity .member-avatar { width: 76px; height: 76px; }
+    .member-profile-identity p { margin: .35rem 0 0; color: var(--color-text-muted); }
+    .member-profile-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+    .member-profile-metric { min-width: 0; padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+    .member-profile-metric strong { display: block; font-size: clamp(1.35rem, 6vw, 1.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .member-profile-metric span { display: block; margin-top: .3rem; color: var(--color-text-muted); font-size: var(--text-xs); }
+    .member-profile-section { display: grid; gap: var(--space-3); }
+    .member-profile-section h3 { margin: 0; font-size: var(--text-base); }
+    .member-profile-caption, .member-profile-empty { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+    .member-profile-practices { display: grid; }
+    .member-profile-practice { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 54px; padding-block: .65rem; border-top: 1px solid var(--color-border); }
+    .member-profile-practice time { font-size: var(--text-sm); }
+    .member-profile-status { display: inline-flex; align-items: center; min-height: 32px; border-radius: var(--radius-full); padding: .3rem .7rem; font-size: var(--text-xs); font-weight: 700; }
+    .member-profile-status.attended { background: var(--color-success-highlight); color: var(--color-success); }
+    .member-profile-status.late { background: var(--color-warning-highlight); color: var(--color-warning); }
+    .member-profile-status.absent { background: var(--color-error-highlight); color: var(--color-error); }
+    .member-profile-notes { display: grid; gap: var(--space-3); }
+    .member-profile-note { display: grid; gap: .45rem; padding-block: .75rem; border-top: 1px solid var(--color-border); }
+    .member-profile-note p { margin: 0; line-height: 1.45; }
+    .member-profile-note-days { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .member-profile-note-days span { border-radius: var(--radius-full); padding: .25rem .55rem; background: var(--color-surface-2); color: var(--color-text-muted); font-size: var(--text-xs); }
+    .member-profile-danger { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+    .member-profile-danger .ghost-btn { min-height: 44px; color: var(--color-danger, #9b1d2b); }
+    .member-open-button { display: flex; align-items: center; width: 100%; min-height: 64px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+    .member-open-button .member-identity { flex: 1; }
+    .member-open-button:hover .member-name { color: var(--class-accent, var(--color-primary)); }
+    .member-open-button:active { opacity: .76; }
+    .member-open-button:focus-visible { outline: 3px solid var(--class-accent, var(--color-primary)); outline-offset: 4px; border-radius: var(--radius-md); }
+    .member-open-chevron { flex: 0 0 auto; color: var(--color-text-muted); font-size: 1.2rem; }
+    #memberProfileContent { display: grid; gap: var(--space-5); }
     #screen-attendance {
       overflow: visible;
     }
     .member-card { display: flex; flex-direction: column; gap: var(--space-3); }
-    .member-card[data-edit-member-card] { cursor: pointer; transition: border-color var(--transition-interactive), box-shadow var(--transition-interactive); }
+    .member-card[data-edit-member-card] { cursor: default; transition: border-color var(--transition-interactive), box-shadow var(--transition-interactive); }
     .member-card[data-edit-member-card]:hover { border-color: color-mix(in srgb, var(--class-accent, var(--color-primary)) 38%, var(--color-surface)); }
     .member-card[data-edit-member-card]:focus-visible { outline: 3px solid var(--class-accent, var(--color-primary)); outline-offset: 3px; }
     .member-top { display: flex; align-items: start; justify-content: space-between; gap: var(--space-3); }
@@ -1418,6 +1450,9 @@
       .class-actions .small-action { padding: 0 0.6rem; font-size: var(--text-xs); }
       #screen-edit .screen-header { margin-top: 0; }
       #screen-edit .member-card .small-action { padding-inline: 0.55rem; font-size: var(--text-xs); }
+      .member-profile-summary { gap: var(--space-2); }
+      .member-profile-metric span { font-size: .72rem; }
+      .member-profile-identity .member-avatar { width: 68px; height: 68px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -1451,6 +1486,9 @@
         <button class="round-btn" type="button" id="toggleAddMemberBtn" aria-label="Adicionar membro" title="Adicionar membro" hidden>+</button>
         <button class="round-btn" type="button" id="toggleManageClassSettingsBtn" aria-label="Configurações da classe" title="Configurações da classe" aria-expanded="false" aria-controls="manageClassSettingsPanel" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"></path></svg>
+        </button>
+        <button class="round-btn" type="button" id="memberProfileEditTopBtn" aria-label="Editar membro" title="Editar membro" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"></path><path d="M13 7l4 4"></path></svg>
         </button>
         <button class="round-btn" type="button" id="switchUserTopBtn" aria-label="Trocar utilizador" title="Trocar utilizador" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0M19 8h3m-1.5-1.5L22 8l-1.5 1.5"></path></svg>
@@ -1854,6 +1892,11 @@
 
     </section>
 
+    <section class="screen member-profile" id="screen-member-profile" aria-labelledby="memberProfileTitle">
+      <div class="screen-header"><h2 id="memberProfileTitle" tabindex="-1">Perfil do membro</h2></div>
+      <div id="memberProfileContent" aria-live="polite"></div>
+    </section>
+
     <section class="screen" id="screen-statistics" aria-labelledby="statistics-title">
       <div class="screen-header">
         <h2 id="statistics-title">Estatísticas de presença</h2>
@@ -2050,6 +2093,9 @@
     let pendingMemberRemovalName = '';
     let pendingMemberRemovalTrigger = null;
     let activePhotoDialog = null;
+    let activeMemberProfileName = '';
+    let memberProfileRequestId = 0;
+    let memberProfileReturnFocus = null;
     let attendanceHistoryEntries = [];
     let attendanceHistoryRequestId = 0;
     let attendanceHistoryClassId = '';
@@ -2159,6 +2205,7 @@
         attendance: document.getElementById('screen-attendance'),
         attendanceSingle: document.getElementById('screen-attendance-single'),
         edit: document.getElementById('screen-edit'),
+        memberProfile: document.getElementById('screen-member-profile'),
         classes: document.getElementById('screen-classes')
       }
     };
@@ -2637,7 +2684,7 @@
     function memberAvatarMarkup(cls, name, options = {}) {
       const extraClass = options.large ? ' member-avatar-large' : '';
       const loading = options.eager ? 'eager' : 'lazy';
-      const image = '<img class="member-avatar' + extraClass + '" src="' + escapeAttr(memberPhotoUrl(cls, name)) + '" alt="Retrato de ' + escapeAttr(name) + '" loading="' + loading + '" />';
+      const image = '<img class="member-avatar' + extraClass + '" src="' + escapeAttr(memberPhotoUrl(cls, name)) + '" width="52" height="52" alt="' + (options.expandable ? '' : 'Retrato de ' + escapeAttr(name)) + '" loading="' + loading + '" />';
       if (!options.expandable) return image;
       const profile = memberProfile(cls, name);
       return '<button class="member-avatar-trigger" type="button" data-open-member-photo="' + escapeAttr(profile.id) + '" data-member-photo-name="' + escapeAttr(name) + '" aria-label="Ampliar fotografia de ' + escapeAttr(name) + '">' + image + '</button>';
@@ -2654,6 +2701,7 @@
       if (els.dialogMemberNameInput) els.dialogMemberNameInput.value = activePhotoDialog.name;
       els.chooseDialogMemberPhotoBtn.textContent = hasCustomPhoto ? 'Alterar fotografia' : 'Adicionar fotografia';
       els.clearDialogMemberPhotoBtn.hidden = !hasCustomPhoto;
+      if (els.screens.memberProfile?.classList.contains('active')) renderMemberProfile();
     }
     const attendanceNoteWeekdays = [
       { value: 1, label: 'Seg' }, { value: 2, label: 'Ter' }, { value: 3, label: 'Qua' },
@@ -2714,7 +2762,7 @@
         name,
         trigger: trigger || document.activeElement
       };
-      const editable = els.screens.edit.classList.contains('active');
+      const editable = els.screens.edit.classList.contains('active') || els.screens.memberProfile?.classList.contains('active');
       els.memberPhotoDialogActions.hidden = !editable;
       if (els.toggleDialogPhotoActionsBtn) els.toggleDialogPhotoActionsBtn.hidden = !editable;
       if (els.toggleDialogMemberRenameBtn) els.toggleDialogMemberRenameBtn.hidden = !editable;
@@ -2741,6 +2789,7 @@
       }, 180);
       activePhotoDialog = null;
       if (restoreFocus && trigger?.focus) trigger.focus();
+      if (els.screens.memberProfile?.classList.contains('active')) renderMemberProfile();
     }
     function currentClass() {
       const classes = availableClasses();
@@ -4125,25 +4174,16 @@
         return;
       }
       cls.members.forEach((name, index) => {
-        const profile = memberProfile(cls, name);
         const row = document.createElement('article');
         row.className = 'member-card';
         row.dataset.editMemberCard = name;
-        row.tabIndex = 0;
-        row.setAttribute('aria-label', `Abrir opções de ${name}`);
         row.style.setProperty('--item-delay', `${Math.min(index, 8) * 25}ms`);
         if (state.removingMemberNames[name]) row.classList.add('is-removing');
         row.innerHTML = `
-          <div class="member-top">
-            <div class="member-identity">
-              ${memberAvatarMarkup(cls, name, { expandable: true })}
-              <div>
-                <h3 class="member-name">${escapeHtml(name)}</h3>
-              </div>
-            </div>
-            <button class="small-action ${state.removingMemberNames[name] ? 'removing' : ''}" type="button" data-remove-member="${escapeAttr(name)}">${state.removingMemberNames[name] ? 'A remover...' : 'Remover'}</button>
-          </div>
-          </div>`;
+          <button class="member-open-button" type="button" data-open-member-profile="${escapeAttr(name)}" aria-label="Abrir perfil de ${escapeAttr(name)}">
+            <span class="member-identity">${memberAvatarMarkup(cls, name)}<span><strong class="member-name">${escapeHtml(name)}</strong></span></span>
+            <span class="member-open-chevron" aria-hidden="true">›</span>
+          </button>`;
         els.editMemberList.appendChild(row);
       });
     }
@@ -4256,6 +4296,7 @@
         window.history.replaceState({ ...window.history.state, __attendanceAppScreen: key }, '', url);
       }
       if (previousKey === 'statistics' && key !== 'statistics') statisticsRequestId += 1;
+      if (previousKey === 'memberProfile' && key !== 'memberProfile') memberProfileRequestId += 1;
       if (window.scrollY > 0) window.scrollTo(0, 0);
       if (key !== 'settings') classRemovalMode = false;
       if (key !== 'settings' && els.appPinValue && !els.appPinValue.hidden) {
@@ -4272,6 +4313,8 @@
       if (backBtn) backBtn.hidden = key === 'class' || key === 'user';
       const editBtn = document.getElementById('editClassesTopBtn');
       if (editBtn) editBtn.hidden = key !== 'class';
+      const memberEditBtn = document.getElementById('memberProfileEditTopBtn');
+      if (memberEditBtn) memberEditBtn.hidden = key !== 'memberProfile';
       const historyBtn = document.getElementById('attendanceHistoryTopBtn');
       if (historyBtn) historyBtn.hidden = key !== 'class';
       const settingsBtn = document.getElementById('settingsTopBtn');
@@ -4297,6 +4340,7 @@
         }
       }
       if (key === 'edit') renderEditList();
+      if (key === 'memberProfile') renderMemberProfile();
       if (key === 'classes') renderClassEditor();
       if (key === 'user') renderUserChoiceList();
       if (key === 'settings') {
@@ -4320,6 +4364,81 @@
       return ({ pending: 'Por preencher', attended: 'Presente', late: 'Atrasado', late_told: 'Atrasado', late_not_told: 'Atrasado', absent: 'Falta', absent_justified: 'Falta', absent_not_justified: 'Falta' })[status] || 'Por preencher';
     }
     function statusClass(status) { return baseStatus(status) || 'pending'; }
+    function openMemberProfile(name, trigger) {
+      const cls = currentClass();
+      if (!cls || !cls.members.includes(name)) return;
+      activeMemberProfileName = name;
+      memberProfileReturnFocus = trigger || null;
+      memberProfileRequestId += 1;
+      memberProfileAttendance = { classId: cls.id, name, items: [], loading: true, error: '' };
+      switchScreen('memberProfile');
+      requestAnimationFrame(() => document.getElementById('memberProfileTitle')?.focus());
+      loadMemberProfileAttendance(cls, name, memberProfileRequestId).catch(error => {
+        if (els.screens.memberProfile?.classList.contains('active') && activeMemberProfileName === name) {
+          memberProfileAttendance = { classId: cls.id, name, items: [], loading: false, error: error.message || 'Não foi possível carregar as presenças.' };
+          renderMemberProfile();
+        }
+      });
+    }
+    let memberProfileAttendance = { classId: '', name: '', items: [], loading: false, error: '' };
+    async function loadMemberProfileAttendance(classRecord, name, requestId) {
+      let before = '';
+      let readyRetries = 0;
+      const items = [];
+      while (requestId === memberProfileRequestId && items.length < 8) {
+        const result = requireApiSuccess(await apiGet('attendanceOverview', { classId: classRecord.id, count: 40, before }), 'Não foi possível carregar as presenças');
+        if (result.historyReady === false) {
+          if (readyRetries >= 9) throw new Error(result.historyError || 'O histórico ainda está a ser preparado. Tenta novamente mais tarde.');
+          readyRetries += 1;
+          memberProfileAttendance.loading = true;
+          renderMemberProfile();
+          await new Promise(resolve => setTimeout(resolve, 1200));
+          continue;
+        }
+        readyRetries = 0;
+        const page = result.records || [];
+        page.forEach(session => {
+          if (items.length >= 8 || !session.hasAttendance || session.ignored || session.date > todayKey()) return;
+          const member = (session.members || []).find(item => attendanceMemberKey(item.name) === attendanceMemberKey(name));
+          if (!member) return;
+          const status = normalizeAttendanceStatus(member.status);
+          if (!['attended', 'late', 'absent'].includes(attendanceStatusGroup(status))) return;
+          items.push({ date: session.date, status });
+        });
+        if (items.length >= 8 || !result.hasMore || !result.nextBeforeDate) break;
+        before = result.nextBeforeDate;
+      }
+      if (requestId !== memberProfileRequestId) return;
+      memberProfileAttendance = { classId: classRecord.id, name, items, loading: false, error: '' };
+      renderMemberProfile();
+    }
+    function renderMemberProfile() {
+      const cls = currentClass();
+      const content = document.getElementById('memberProfileContent');
+      const title = document.getElementById('memberProfileTitle');
+      if (!cls || !content || !activeMemberProfileName || !cls.members.includes(activeMemberProfileName)) {
+        if (content) content.innerHTML = '<p class="member-profile-empty">Este membro já não está nesta classe.</p>';
+        return;
+      }
+      const name = activeMemberProfileName;
+      const profile = memberProfile(cls, name);
+      const notes = normalizeAttendanceNotes(profile.attendanceNotes);
+      const items = memberProfileAttendance.classId === cls.id && memberProfileAttendance.name === name ? memberProfileAttendance.items : [];
+      const totals = items.reduce((result, item) => { result[item.status] += 1; return result; }, { attended: 0, late: 0, absent: 0 });
+      const recordedCount = items.length;
+      const attendanceRate = recordedCount ? (totals.attended + totals.late) / recordedCount : null;
+      if (title) title.textContent = name;
+      const weekdayNames = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+      const notesMarkup = notes.length ? notes.map(note => `<article class="member-profile-note"><p>${escapeHtml(note.text)}</p><div class="member-profile-note-days" aria-label="Dias associados">${note.days.sort((a, b) => a - b).map(day => `<span>${weekdayNames[day]}</span>`).join('')}</div></article>`).join('') : '<p class="member-profile-empty">Sem informação recorrente guardada.</p>';
+      const practiceMarkup = items.length ? items.map(item => `<div class="member-profile-practice"><time datetime="${escapeAttr(item.date)}">${escapeHtml(displaySingleDate(item.date))}</time><span class="member-profile-status ${statusClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span></div>`).join('') : '';
+      const periodDetail = recordedCount === 1 ? 'No último treino com presença definida.' : `Nos últimos ${recordedCount} treinos com presença definida.`;
+      const summaryMarkup = recordedCount ? `<div class="member-profile-summary" aria-label="Resumo dos últimos treinos"><div class="member-profile-metric"><strong>${new Intl.NumberFormat('pt-PT', { style: 'percent', maximumFractionDigits: 0 }).format(attendanceRate)}</strong><span>Presença</span></div><div class="member-profile-metric"><strong>${totals.absent}</strong><span>Faltas</span></div><div class="member-profile-metric"><strong>${totals.late}</strong><span>Atrasos</span></div></div><p class="member-profile-caption">${periodDetail}</p>` : memberProfileAttendance.loading ? '<p class="member-profile-empty" role="status">A carregar o resumo…</p>' : memberProfileAttendance.error ? '<p class="member-profile-empty" role="status">Resumo indisponível neste momento.</p>' : '<p class="member-profile-empty">Ainda não há presenças individuais registadas.</p>';
+      const historyMarkup = memberProfileAttendance.loading ? '<p class="member-profile-empty" role="status">A carregar presenças…</p>' : memberProfileAttendance.error ? `<p class="member-profile-empty" role="status">${escapeHtml(memberProfileAttendance.error)}</p>` : practiceMarkup || '<p class="member-profile-empty">Sem treinos registados para este membro.</p>';
+      content.innerHTML = `<div class="member-profile-identity">${memberAvatarMarkup(cls, name)}<p class="member-profile-caption">Membro de ${escapeHtml(cls.name)}</p></div>
+        <section class="member-profile-section" aria-labelledby="memberProfileAttendanceTitle"><h3 id="memberProfileAttendanceTitle">Presenças recentes</h3>${summaryMarkup}<div class="member-profile-practices">${historyMarkup}</div></section>
+        <section class="member-profile-section" aria-labelledby="memberProfileNotesTitle"><h3 id="memberProfileNotesTitle">Informação recorrente</h3><div class="member-profile-notes">${notesMarkup}</div></section>
+        <div class="member-profile-danger"><button class="ghost-btn" id="removeMemberFromProfileBtn" type="button">Remover membro</button></div>`;
+    }
     function normalizeAttendanceStatus(status) {
       const value = String(status || '').toLowerCase();
       if (['late', 'late_told', 'late_not_told', 'absent', 'absent_justified', 'absent_not_justified'].includes(value)) return value;
@@ -4620,6 +4739,12 @@
       try {
         await saveClassRecord({ id: cls.id, name: cls.name, members, memberProfiles }, cls.id, { stayOnPage: true });
         if (activePhotoDialog?.memberId === memberId) activePhotoDialog.name = name;
+        if (els.screens.memberProfile?.classList.contains('active')) {
+          activeMemberProfileName = name;
+          memberProfileAttendance = { classId: cls.id, name, items: [], loading: true, error: '' };
+          memberProfileRequestId += 1;
+          loadMemberProfileAttendance(currentClass(), name, memberProfileRequestId).catch(() => {});
+        }
         if (els.dialogMemberRenamePanel) els.dialogMemberRenamePanel.hidden = true;
         refreshMemberPhotoDialog();
         showNotice('Nome atualizado.', 'success', 1800);
@@ -4711,7 +4836,9 @@
 
     function confirmMemberRemoval(deleteHistory) {
       const name = pendingMemberRemovalName;
+      const leavingProfile = els.screens.memberProfile?.classList.contains('active');
       closeMemberRemovalDialog(false);
+      if (leavingProfile) switchScreen('edit', { historyMode: 'replace' });
       if (name) removeMember(name, deleteHistory);
     }
 
@@ -5399,9 +5526,21 @@
         if (btn) setSingleCurrentStatus(btn.dataset.status, btn);
       });
       document.getElementById('backToClassesTopBtn').addEventListener('click', () => window.history.back());
+      document.getElementById('memberProfileEditTopBtn')?.addEventListener('click', event => {
+        const cls = currentClass();
+        const profile = cls && memberProfile(cls, activeMemberProfileName);
+        if (profile) openMemberPhotoDialog(profile.id, profile.name, event.currentTarget);
+      });
       window.addEventListener('popstate', event => {
         const key = event.state?.__attendanceAppScreen;
-        if (key && els.screens[key]) switchScreen(key, { historyMode: 'pop' });
+        if (key && els.screens[key]) {
+          switchScreen(key, { historyMode: 'pop' });
+          if (key === 'edit' && memberProfileReturnFocus) requestAnimationFrame(() => {
+            const name = activeMemberProfileName || memberProfileReturnFocus.dataset?.openMemberProfile;
+            const button = [...(els.editMemberList?.querySelectorAll('[data-open-member-profile]') || [])].find(item => item.dataset.openMemberProfile === name);
+            button?.focus();
+          });
+        }
       });
       els.classSelect.addEventListener('change', event => {
         if (!event.target.value) return;
@@ -5625,6 +5764,7 @@
         try {
           await saveMemberProfiles(cls, cls.memberProfiles.map(item => item.id === profile.id ? { ...item, attendanceNotes: notes } : item));
           renderAttendanceNoteEditor(notes);
+          renderMemberProfile();
           status.textContent = 'Notas guardadas.';
           showNotice('Notas recorrentes guardadas.', 'success', 1800);
         } catch (error) {
@@ -5641,23 +5781,12 @@
       });
 
       els.editMemberList.addEventListener('click', event => {
-        const btn = event.target.closest('[data-remove-member]');
-        if (btn) {
-          showMemberRemovalDialog(btn.dataset.removeMember, btn);
-          return;
-        }
-        if (event.target.closest('[data-open-member-photo]')) return;
-        const card = event.target.closest('[data-edit-member-card]');
-        if (!card) return;
-        const profile = memberProfile(currentClass(), card.dataset.editMemberCard);
-        openMemberPhotoDialog(profile.id, profile.name, card);
+        const button = event.target.closest('[data-open-member-profile]');
+        if (button) openMemberProfile(button.dataset.openMemberProfile, button);
       });
-      els.editMemberList.addEventListener('keydown', event => {
-        const card = event.target.closest('[data-edit-member-card]');
-        if (!card || event.target !== card || !['Enter', ' '].includes(event.key)) return;
-        event.preventDefault();
-        const profile = memberProfile(currentClass(), card.dataset.editMemberCard);
-        openMemberPhotoDialog(profile.id, profile.name, card);
+      document.getElementById('memberProfileContent')?.addEventListener('click', event => {
+        const removeButton = event.target.closest('#removeMemberFromProfileBtn');
+        if (removeButton) showMemberRemovalDialog(activeMemberProfileName, removeButton);
       });
 
       els.classListEditor.addEventListener('click', event => {
