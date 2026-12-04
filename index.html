@@ -740,7 +740,7 @@
     .photo-dialog-backdrop.is-open { opacity: 1; }
     .photo-dialog {
       position: relative;
-      width: min(100%, 430px);
+      width: min(100%, 500px);
       max-height: min(760px, calc(100dvh - var(--space-5) - var(--space-5)));
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -772,11 +772,11 @@
     }
     .photo-dialog-close:hover,
     .photo-dialog-name-edit:hover { background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-primary) 36%, var(--color-border)); color: var(--color-text); }
-    .photo-dialog-photo-wrap { position: relative; width: fit-content; max-width: 100%; margin: 0 auto var(--space-3); }
+    .photo-dialog-photo-wrap { position: relative; width: min(100%, 440px); max-width: 100%; margin: 0 auto var(--space-3); }
     .photo-dialog-image {
       display: block;
-      width: clamp(112px, 34vw, 168px);
-      height: clamp(112px, 34vw, 168px);
+      width: 100%;
+      height: auto;
       aspect-ratio: 1;
       margin: 0 auto;
       border-radius: var(--radius-xl);
