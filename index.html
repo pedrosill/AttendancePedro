@@ -4512,7 +4512,7 @@
       const historyLoading = profileAttendance?.loading ? '<p class="member-profile-status-message" role="status">A carregar o histórico completo…</p>' : '';
       const historyError = profileAttendance?.error ? `<p class="member-profile-status-message" role="status">${escapeHtml(profileAttendance.error)}</p>` : '';
       const historyMarkup = practiceMarkup || (!profileAttendance?.loading && !profileAttendance?.error ? '<p class="member-profile-empty">Sem treinos registados para este membro.</p>' : '');
-      content.innerHTML = `<div class="member-profile-identity">${memberAvatarMarkup(cls, name)}</div>
+      content.innerHTML = `<div class="member-profile-identity">${memberAvatarMarkup(cls, name, { expandable: true, readOnly: true })}</div>
         <section class="member-profile-section" aria-labelledby="memberProfileAttendanceTitle"><h3 id="memberProfileAttendanceTitle">Assiduidade</h3>${summaryMarkup}</section>
         <section class="member-profile-section" aria-labelledby="memberProfileHistoryTitle"><h3 id="memberProfileHistoryTitle" tabindex="-1">Histórico de treinos</h3><div class="member-profile-practices">${historyMarkup}${morePractices}${historyLoading}${historyError}</div></section>
         <section class="member-profile-section" aria-labelledby="memberProfileNotesTitle"><h3 id="memberProfileNotesTitle">Informação recorrente</h3><div class="member-profile-notes">${notesMarkup}</div></section>
