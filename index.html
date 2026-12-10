@@ -644,25 +644,42 @@
       gap: var(--space-3);
     }
     .member-list-heading { margin: 0; font-size: var(--text-sm); }
-    .member-profile { gap: var(--space-5); }
+    .member-profile { gap: var(--space-6); }
+    #screen-member-profile > .screen-header,
+    #memberProfileContent { width: min(100%, 840px); }
     .member-profile-identity { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
     .member-profile-identity .member-avatar { width: 76px; height: 76px; }
     .member-profile-identity p { margin: .35rem 0 0; color: var(--color-text-muted); }
     .member-profile-summary { display: grid; gap: var(--space-4); }
-    .member-profile-metric { display: grid; align-content: start; gap: .25rem; min-width: 0; }
-    .member-profile-metric strong { display: block; font-size: clamp(1.35rem, 6vw, 1.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
-    .member-profile-metric span { color: var(--color-text-muted); font-size: var(--text-xs); }
-    .member-profile-metric small { color: var(--color-text-muted); font-size: var(--text-xs); }
-    .member-profile-metric--lead { padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); }
-    .member-profile-metric--lead strong { font-size: clamp(2.25rem, 10vw, 3rem); letter-spacing: -.04em; }
-    .member-profile-metric--counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    .member-profile-attendance-overview { display: grid; grid-template-columns: clamp(88px, 23vw, 124px) minmax(0, 1fr); align-items: center; gap: clamp(var(--space-4), 5vw, var(--space-8)); min-width: 0; padding: clamp(var(--space-4), 5vw, var(--space-6)); border-radius: var(--radius-xl); background: var(--color-primary-highlight); }
+    .member-profile-attendance-ring { display: grid; position: relative; isolation: isolate; aspect-ratio: 1; width: 100%; place-items: center; border-radius: 50%; background: conic-gradient(var(--color-primary) var(--attendance-rate), var(--color-surface-offset) 0); color: var(--color-text); }
+    .member-profile-attendance-ring::before { position: absolute; z-index: -1; inset: 9px; border-radius: 50%; background: var(--color-surface); content: ""; }
+    .member-profile-attendance-ring span { font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 750; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .member-profile-attendance-ring--loading { background: var(--color-surface-offset); color: var(--color-text-muted); }
+    .member-profile-overview-copy { display: grid; gap: .3rem; min-width: 0; }
+    .member-profile-overview-copy strong { font-size: clamp(1.2rem, 5vw, 1.65rem); line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .member-profile-overview-copy span:last-child { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .member-profile-eyebrow { color: var(--color-primary); font-size: var(--text-xs); font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+    .member-profile-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    .member-profile-count { display: grid; gap: .15rem; min-width: 0; padding-left: var(--space-3); border-left: 3px solid var(--color-border); }
+    .member-profile-count strong { font-size: clamp(1.25rem, 6vw, 1.65rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .member-profile-count span { color: var(--color-text-muted); font-size: var(--text-xs); }
+    .member-profile-count--absent { border-color: var(--color-error); }
+    .member-profile-count--late { border-color: var(--color-warning); }
     .member-profile-status-message { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
-    .member-profile-section { display: grid; gap: var(--space-3); }
-    .member-profile-section h3 { margin: 0; font-size: var(--text-base); }
+    .member-profile-section { display: grid; gap: var(--space-4); }
+    .member-profile-section h3 { margin: 0; font-size: var(--text-lg); text-wrap: balance; }
     .member-profile-caption, .member-profile-empty { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
     .member-profile-practices { display: grid; gap: var(--space-3); min-width: 0; }
-    .member-profile-practice-list { display: grid; margin: 0; padding: 0; list-style: none; }
-    .member-profile-practice { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; min-height: 58px; padding-block: .6rem; border-top: 1px solid var(--color-border); content-visibility: auto; contain-intrinsic-size: auto 58px; }
+    .member-profile-month-group { display: grid; gap: .35rem; }
+    .member-profile-month-group h4 { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 700; text-transform: capitalize; }
+    .member-profile-practice-list { display: grid; position: relative; margin: 0; padding: 0; list-style: none; }
+    .member-profile-practice-list::before { position: absolute; top: .8rem; bottom: .8rem; left: 6px; width: 2px; background: var(--color-border); content: ""; }
+    .member-profile-practice { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-width: 0; min-height: 58px; padding-block: .55rem; content-visibility: auto; contain-intrinsic-size: auto 58px; }
+    .member-profile-practice::before { z-index: 1; width: 10px; height: 10px; margin-left: 1px; border: 2px solid var(--color-bg); border-radius: 50%; background: var(--color-text-muted); content: ""; }
+    .member-profile-practice--attended::before { background: var(--color-success); }
+    .member-profile-practice--late::before { background: var(--color-warning); }
+    .member-profile-practice--absent::before { background: var(--color-error); }
     .member-profile-practice time { display: grid; gap: .15rem; min-width: 0; font-size: var(--text-sm); }
     .member-profile-weekday { font-weight: 650; text-transform: capitalize; }
     .member-profile-date { color: var(--color-text-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
@@ -4455,6 +4472,7 @@
       const totals = items.reduce((result, item) => { result[item.status] += 1; return result; }, { attended: 0, late: 0, absent: 0 });
       const recordedCount = items.length;
       const attendanceRate = recordedCount ? (totals.attended + totals.late) / recordedCount : null;
+      const attendancePercent = attendanceRate == null ? 0 : Math.round(attendanceRate * 100);
       if (title) title.textContent = name;
       const weekdayNames = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
       const notesMarkup = notes.length ? notes.map(note => `<article class="member-profile-note"><p>${escapeHtml(note.text)}</p><div class="member-profile-note-days" aria-label="Dias associados">${note.days.sort((a, b) => a - b).map(day => `<span>${weekdayNames[day]}</span>`).join('')}</div></article>`).join('') : '<p class="member-profile-empty">Sem informação recorrente guardada.</p>';
@@ -4464,24 +4482,36 @@
       const focusedMore = focusedElement?.matches('[data-member-profile-more]') || false;
       const focusedRetry = focusedElement?.matches('[data-member-profile-retry]') || false;
       const historyItems = items.slice(0, profileAttendance?.visibleCount || memberProfilePageSize);
-      const practiceMarkup = historyItems.map(item => {
-        const date = new Date(`${item.date}T12:00:00`);
-        const weekday = new Intl.DateTimeFormat('pt-PT', { weekday: 'long' }).format(date);
-        return `<li class="member-profile-practice"><time datetime="${escapeAttr(item.date)}"><span class="member-profile-weekday">${escapeHtml(weekday)}</span><span class="member-profile-date">${escapeHtml(displaySingleDate(item.date))}</span></time><span class="member-profile-status ${statusClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span></li>`;
+      const historyGroups = new Map();
+      historyItems.forEach(item => {
+        const monthKey = item.date.slice(0, 7);
+        if (!historyGroups.has(monthKey)) historyGroups.set(monthKey, []);
+        historyGroups.get(monthKey).push(item);
+      });
+      const practiceMarkup = [...historyGroups.entries()].map(([monthKey, monthItems]) => {
+        const monthDate = new Date(`${monthKey}-01T12:00:00`);
+        const monthLabel = new Intl.DateTimeFormat('pt-PT', { month: 'long', year: 'numeric' }).format(monthDate);
+        const rows = monthItems.map(item => {
+          const date = new Date(`${item.date}T12:00:00`);
+          const weekday = new Intl.DateTimeFormat('pt-PT', { weekday: 'long' }).format(date);
+          const dateLabel = new Intl.DateTimeFormat('pt-PT', { day: '2-digit', month: '2-digit' }).format(date);
+          return `<li class="member-profile-practice member-profile-practice--${statusClass(item.status)}"><time datetime="${escapeAttr(item.date)}"><span class="member-profile-weekday">${escapeHtml(weekday)}</span><span class="member-profile-date">${escapeHtml(dateLabel)}</span></time><span class="member-profile-status ${statusClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span></li>`;
+        }).join('');
+        return `<div class="member-profile-month-group"><h4>${escapeHtml(monthLabel)}</h4><ol class="member-profile-practice-list" aria-label="Treinos de ${escapeAttr(monthLabel)}">${rows}</ol></div>`;
       }).join('');
       const summaryMarkup = profileAttendance?.loading
-        ? `<div class="member-profile-summary"><div class="member-profile-metric member-profile-metric--lead"><strong>—</strong><span>Presença · todo o histórico</span><small>A calcular o histórico completo…</small></div></div>`
+        ? `<div class="member-profile-summary"><div class="member-profile-attendance-overview"><div class="member-profile-attendance-ring member-profile-attendance-ring--loading" aria-hidden="true"><span>—</span></div><div class="member-profile-overview-copy"><span class="member-profile-eyebrow">Todo o histórico</span><strong>A calcular…</strong><span>A carregar os dados completos</span></div></div></div>`
         : profileAttendance?.error
           ? `<p class="member-profile-status-message" role="status">Não foi possível calcular os dados de todo o histórico.</p><button class="member-profile-more" type="button" data-member-profile-retry>Tentar novamente</button>`
           : recordedCount
-            ? `<div class="member-profile-summary" aria-label="Assiduidade em todo o histórico"><div class="member-profile-metric member-profile-metric--lead"><strong>${new Intl.NumberFormat('pt-PT', { style: 'percent', maximumFractionDigits: 0 }).format(attendanceRate)}</strong><span>Presença · todo o histórico</span><small>${totals.attended + totals.late} de ${recordedCount} treinos com estado registado</small></div><div class="member-profile-metric--counts"><div class="member-profile-metric"><strong>${totals.absent}</strong><span>Faltas</span></div><div class="member-profile-metric"><strong>${totals.late}</strong><span>Atrasos</span></div></div></div>`
+            ? `<div class="member-profile-summary" aria-label="Assiduidade em todo o histórico"><div class="member-profile-attendance-overview"><div class="member-profile-attendance-ring" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${attendancePercent}" aria-label="Assiduidade: ${attendancePercent}%" style="--attendance-rate: ${attendancePercent}%"><span>${new Intl.NumberFormat('pt-PT', { style: 'percent', maximumFractionDigits: 0 }).format(attendanceRate)}</span></div><div class="member-profile-overview-copy"><span class="member-profile-eyebrow">Todo o histórico</span><strong>${totals.attended + totals.late} de ${recordedCount}</strong><span>treinos com estado registado</span></div></div><div class="member-profile-counts"><div class="member-profile-count member-profile-count--absent"><strong>${totals.absent}</strong><span>Faltas</span></div><div class="member-profile-count member-profile-count--late"><strong>${totals.late}</strong><span>Atrasos</span></div></div></div>`
             : '<p class="member-profile-empty">Ainda não há presenças individuais registadas.</p>';
       const morePractices = profileAttendance?.visibleCount < items.length
         ? `<button class="member-profile-more" type="button" data-member-profile-more>Ver ${Math.min(memberProfilePageSize, items.length - profileAttendance.visibleCount)} treinos anteriores</button>`
         : '';
       const historyLoading = profileAttendance?.loading ? '<p class="member-profile-status-message" role="status">A carregar o histórico completo…</p>' : '';
       const historyError = profileAttendance?.error ? `<p class="member-profile-status-message" role="status">${escapeHtml(profileAttendance.error)}</p>` : '';
-      const historyMarkup = practiceMarkup ? `<ol class="member-profile-practice-list" aria-label="Histórico de presenças">${practiceMarkup}</ol>` : !profileAttendance?.loading && !profileAttendance?.error ? '<p class="member-profile-empty">Sem treinos registados para este membro.</p>' : '';
+      const historyMarkup = practiceMarkup || (!profileAttendance?.loading && !profileAttendance?.error ? '<p class="member-profile-empty">Sem treinos registados para este membro.</p>' : '');
       content.innerHTML = `<div class="member-profile-identity">${memberAvatarMarkup(cls, name)}</div>
         <section class="member-profile-section" aria-labelledby="memberProfileAttendanceTitle"><h3 id="memberProfileAttendanceTitle">Assiduidade</h3>${summaryMarkup}</section>
         <section class="member-profile-section" aria-labelledby="memberProfileHistoryTitle"><h3 id="memberProfileHistoryTitle" tabindex="-1">Histórico de treinos</h3><div class="member-profile-practices">${historyMarkup}${morePractices}${historyLoading}${historyError}</div></section>
